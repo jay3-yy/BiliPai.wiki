@@ -1,43 +1,19 @@
-# 构建指南
+# 开发与贡献
 
-如果你想参与 BiliPai 的开发，或者想体验最新的开发版功能，可以按照以下步骤自行构建。
+## 从源码构建
 
-## 环境准备
+当前仓库 README 列出的环境为 **JDK 21** 和 **Android SDK 37**。Miuix 依赖通过 GitHub Packages 获取，需要在本机 Gradle 配置中提供 `gpr.user`、`gpr.key`，或设置 `GITHUB_ACTOR`、`GITHUB_TOKEN`。请勿把凭证提交到仓库。
 
-请确保你的开发环境满足以下要求：
+```bash
+git clone https://github.com/jay3-yy/BiliPai.git
+cd BiliPai
+./gradlew :app:assembleDev
+```
 
-* **IDE**: Android Studio Koala / Ladybug 或更新版本。
-* **JDK**: JDK 17 或 JDK 21。
-* **Android SDK**: 确保安装了最新的 Android SDK Platform。
+开发包输出至 `app/build/outputs/bilipai/dev/`。`app/google-services.json` 为可选配置，缺失时跳过 Firebase。环境和构建方式如有变化，以 [项目 README](https://github.com/jay3-yy/BiliPai#构建) 和仓库配置为准。
 
-## 编译步骤
+## 参与项目
 
-1.  **克隆仓库**:
-    ```bash
-    git clone [https://github.com/jay3-yy/BiliPai.git](https://github.com/jay3-yy/BiliPai.git)
-    cd BiliPai
-    ```
-
-2.  **配置 (可选)**:
-    * 项目通常可以直接编译运行。如果涉及特定的 API Key 配置，请参考根目录下的 `local.properties.example` (如果有)。
-
-3.  **构建**:
-    * **Windows**:
-      ```powershell
-      .\gradlew assembleDebug
-      ```
-    * **macOS / Linux**:
-      ```bash
-      ./gradlew assembleDebug
-      ```
-
-4.  **运行**:
-    连接 Android 设备，在 Android Studio 中点击 ▶️ **Run** 按钮即可。
-
-## 技术栈
-
-* **语言**: Kotlin
-* **UI**: Jetpack Compose (Material 3)
-* **网络**: Retrofit + OkHttp
-* **图片加载**: Coil
-* **架构**: MVVM / MVI
+- [提交问题或建议](https://github.com/jay3-yy/BiliPai/issues/new/choose)；反馈前可先查看 [常见问题](FAQ)。
+- [查看 Pull Request](https://github.com/jay3-yy/BiliPai/pulls) 并参与代码或文档改进。
+- 阅读 [项目 README](https://github.com/jay3-yy/BiliPai) 和 [插件资料](https://github.com/jay3-yy/BiliPai/tree/main/plugins)。
